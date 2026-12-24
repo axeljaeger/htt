@@ -76,7 +76,8 @@
 					"options": {
 						"tsConfig": "tsconfig.spec.json",
 						"buildTarget": "::development",
-						"runner": "vitest"
+						"runner": "vitest",
+						"browsers": ["ChromiumHeadless"]
 					}
 				},
         "storybook": {

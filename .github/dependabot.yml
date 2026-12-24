@@ -23,6 +23,10 @@ updates:
         patterns:
           - "@angular/*"
           - "@angular-devkit/build-angular"
+      vitest:
+        patterns:
+          - "vitest"
+          - "@vitest/*"
       babylonjs:
         patterns:
           - "@babylonjs/*"

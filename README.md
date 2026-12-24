@@ -16,7 +16,7 @@ Run `ng build` to build the project. The build artifacts will be stored in the `
 
 ## Running unit tests
 
-Run `ng test` to execute the unit tests via Web Runner.
+Run `ng test` to execute the unit tests with Vitest in headless Chromium. Run `pnpm exec playwright install chromium` once beforehand to download the browser.
 
 ## Running end-to-end tests
 

@@ -14,8 +14,8 @@ const circle = new Array(circleRes + 1).fill(0).map((val, index) => {
 });
 
 const mouth = new Array(circleRes + 1).fill(0).map((val, index) => {
-  const minPhi = Math.PI / 4;
-  const maxPhi = (3 * Math.PI) / 4;
+  const minPhi = (5 * Math.PI) / 4;
+  const maxPhi = (7 * Math.PI) / 4;
   const phi = minPhi + (index / circleRes) * (maxPhi - minPhi);
   return new DOMPoint(Math.cos(phi) * 0.5, Math.sin(phi) * 0.5);
 });
@@ -23,10 +23,10 @@ const mouth = new Array(circleRes + 1).fill(0).map((val, index) => {
 const smiley = [
   circle,
   circle.map(
-    (point) => new DOMPoint(point.x * 0.25 + 0.4, point.y * 0.25 - 0.3),
+    (point) => new DOMPoint(point.x * 0.25 + 0.4, point.y * 0.25 + 0.3),
   ),
   circle.map(
-    (point) => new DOMPoint(point.x * 0.25 - 0.4, point.y * 0.25 - 0.3),
+    (point) => new DOMPoint(point.x * 0.25 - 0.4, point.y * 0.25 + 0.3),
   ),
   mouth,
 ];
@@ -34,12 +34,12 @@ const smiley = [
 const home = [
   new DOMPoint(0, 0, 0),
   new DOMPoint(1, 0, 0),
-  new DOMPoint(0, -1, 0),
-  new DOMPoint(1, -1, 0),
-  new DOMPoint(0.5, -1.5, 0),
-  new DOMPoint(0, -1, 0),
+  new DOMPoint(0, 1, 0),
+  new DOMPoint(1, 1, 0),
+  new DOMPoint(0.5, 1.5, 0),
+  new DOMPoint(0, 1, 0),
   new DOMPoint(0, 0, 0),
-  new DOMPoint(1, -1, 0),
+  new DOMPoint(1, 1, 0),
   new DOMPoint(1, 0, 0),
 ];
 
@@ -70,7 +70,8 @@ export class SvgGraphicsViewComponent {
     [...this.matrices(), new DOMMatrix()].reduceRight(
       (acc, matrix, matrixIndex) => {
         const previousMatrix = acc.matrixAcc;
-        acc.matrixAcc = acc.matrixAcc.multiply(matrix);
+        // x' = M1 * M2 * x: each matrix further left is applied after the ones to its right.
+        acc.matrixAcc = matrix.multiply(acc.matrixAcc);
 
         const pictureSelected = this.hoveredPicture() !== -1;
         const transformationSelected = this.hoveredTransformation() !== -1;
