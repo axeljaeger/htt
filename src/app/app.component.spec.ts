@@ -86,6 +86,29 @@ describe('AppComponent', () => {
     return [m.e, m.f];
   };
 
+  // Where a point of the last picture ends up on the screen.
+  const onScreen = (x: number, y: number) => {
+    const pictures = element.querySelectorAll<SVGGraphicsElement>('use[transform]');
+    return new DOMPoint(x, y).matrixTransform(pictures[pictures.length - 1].getScreenCTM());
+  };
+
+  it('draws the y axis pointing up', () => {
+    expect(onScreen(0, 1).y).toBeLessThan(onScreen(0, 0).y);
+  });
+
+  it('leans the picture to the right for a positive shear along x', async () => {
+    await add('shear');
+    expect(onScreen(0, 1).x).toBeGreaterThan(onScreen(0, 0).x);
+    expect(onScreen(0, 1).y).toBeLessThan(onScreen(0, 0).y);
+  });
+
+  it('turns the picture counterclockwise for a positive angle', async () => {
+    await add('rotation');
+    // At 90 degrees, the x axis points up.
+    expect(onScreen(1, 0).y).toBeLessThan(onScreen(0, 0).y);
+    expect(onScreen(1, 0).x).toBeCloseTo(onScreen(0, 0).x);
+  });
+
   it('starts with a translation', () => {
     expect(shownMatrices()).toEqual([[1, 0, 5, 0, 1, 0, 0, 0, 1]]);
   });
