@@ -70,7 +70,8 @@ export class SvgGraphicsViewComponent {
     [...this.matrices(), new DOMMatrix()].reduceRight(
       (acc, matrix, matrixIndex) => {
         const previousMatrix = acc.matrixAcc;
-        acc.matrixAcc = acc.matrixAcc.multiply(matrix);
+        // x' = M1 * M2 * x: each matrix further left is applied after the ones to its right.
+        acc.matrixAcc = matrix.multiply(acc.matrixAcc);
 
         const pictureSelected = this.hoveredPicture() !== -1;
         const transformationSelected = this.hoveredTransformation() !== -1;

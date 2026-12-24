@@ -86,4 +86,4 @@
     <mo>)</mo>
   </mrow>
 </math>
-<input type="range" [value]="sliderModel()" (input)="updateValueFromSlider($any($event.target).valueAsNumber)" [min]="formConstraints().min" [max]="formConstraints().max" [step]="formConstraints().step">
+<input type="range" [min]="formConstraints().min" [max]="formConstraints().max" [step]="formConstraints().step" [value]="sliderModel()" [disabled]="sliderDisabled()" (input)="updateValueFromSlider($any($event.target).valueAsNumber)">
