@@ -1,7 +1,24 @@
-name: Publish to github pages
-run-name: ${{ github.actor }} is publishing to GitHub Actions 🚀
-on: [push, workflow_dispatch]
+name: Test and publish to github pages
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
 jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out repository code
+        uses: actions/checkout@v7
+      - name: Setup pnpm
+        uses: pnpm/action-setup@v6
+      - name: Install dependencies
+        run: pnpm install --frozen-lockfile
+      - name: Install Chromium
+        run: pnpm exec playwright install --with-deps chromium
+      - name: Run unit tests
+        run: pnpm ng test --watch=false
+
   build:
     runs-on: ubuntu-latest
     steps:
@@ -14,13 +31,14 @@ jobs:
           pnpm install --frozen-lockfile
           pnpm ng build --base-href https://axeljaeger.github.io/htt/
       - name: Upload Pages artifact
+        if: github.ref == 'refs/heads/main'
         uses: actions/upload-pages-artifact@v5
         with:
           path: "dist/htt/browser"
 
   deploy:
-    # Add a dependency to the build job
-    needs: build
+    # Only deploy what builds and passes the tests
+    needs: [build, test]
 
     # The github-pages environment only accepts deployments from main
     if: github.ref == 'refs/heads/main'
