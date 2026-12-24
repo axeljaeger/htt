@@ -22,6 +22,9 @@ jobs:
     # Add a dependency to the build job
     needs: build
 
+    # The github-pages environment only accepts deployments from main
+    if: github.ref == 'refs/heads/main'
+
     # Grant GITHUB_TOKEN the permissions required to make a Pages deployment
     permissions:
       pages: write      # to deploy to Pages
