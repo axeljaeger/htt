@@ -13,6 +13,7 @@
     "size": "ng build --stats-json",
     "display": "npx esbuild-visualizer --metadata=dist/htt/stats.json --open=true"
   },
+  "license": "MIT",
   "private": true,
   "dependencies": {
     "@angular/cdk": "22.3.3",

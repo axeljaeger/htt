@@ -1,27 +1,44 @@
-# Htt
+# How to transform
 
-This project was generated with [Angular CLI](https://github.com/angular/angular-cli) version 15.2.2.
+An interactive explanation of matrix multiplication. Combine rotations, translations, scalings and shears, and see what each matrix does to a picture.
 
-## Development server
+**[Open the app](https://axeljaeger.github.io/htt/)**
 
-Run `ng serve` for a dev server. Navigate to `http://localhost:4200/`. The application will automatically reload if you change any of the source files.
+![A house is first moved to the right and then rotated around the origin](docs/screenshot.png)
 
-## Code scaffolding
+## How it works
 
-Run `ng generate component component-name` to generate a new component. You can also use `ng generate directive|pipe|service|class|guard|interface|enum|module`.
+The equation at the bottom reads from right to left, as in maths. It starts with the picture `x`, and each matrix transforms the result of the one to its right. The drawing shows the picture before, between and after all steps, with lines that connect the points.
 
-## Build
+- **Change a matrix:** select one or more of its bold numbers, then move the slider. A rotation needs no selection.
+- **Add a matrix:** use the coloured bars between the matrices (RO = rotation, TR = translation, SC = scaling, SH = shear).
+- **Reorder matrices:** drag a matrix by its title.
+- **Change the picture:** use the smiley and house buttons at the right end of the equation.
 
-Run `ng build` to build the project. The build artifacts will be stored in the `dist/` directory.
+The app works on touch devices, can be installed and runs offline.
 
-## Running unit tests
+## Development
 
-Run `ng test` to execute the unit tests with Vitest in headless Chromium. Run `pnpm exec playwright install chromium` once beforehand to download the browser.
+The app is built with [Angular](https://angular.dev). You need Node.js and [pnpm](https://pnpm.io).
 
-## Running end-to-end tests
+```sh
+pnpm install
+pnpm start        # dev server on http://localhost:4204
+pnpm build        # production build in dist/htt
+pnpm storybook    # component stories on http://localhost:6006
+```
 
-Run `ng e2e` to execute the end-to-end tests via a platform of your choice. To use this command, you need to first add a package that implements end-to-end testing capabilities.
+The unit tests run with Vitest in headless Chromium. Download the browser once, then run them:
 
-## Further help
+```sh
+pnpm exec playwright install chromium
+pnpm test
+```
 
-To get more help on the Angular CLI use `ng help` or go check out the [Angular CLI Overview and Command Reference](https://angular.io/cli) page.
+## Deployment
+
+Every pull request is built and tested. Every push to `main` is also deployed to GitHub Pages if both succeed.
+
+## License
+
+[MIT](LICENSE). The icons are [Material Icons](https://github.com/google/material-design-icons) by Google, licensed under the [Apache License 2.0](https://www.apache.org/licenses/LICENSE-2.0).
