@@ -1,6 +1,6 @@
 {
-  "name": "htt",
-  "short_name": "htt",
+  "name": "How to transform",
+  "short_name": "Transform",
   "display": "standalone",
   "scope": "./",
   "start_url": "./",

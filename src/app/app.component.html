@@ -1,3 +1,26 @@
+<header>
+  <h1>How to transform</h1>
+  <details>
+    <summary>How does this work?</summary>
+    <div class="explanation">
+      <p>
+        Every matrix in the equation moves, turns, scales or shears the picture.
+        <strong>Read the equation from right to left:</strong> it starts with the picture
+        <i>x</i>, and each matrix transforms the result of the one to its right.
+        Thin lines connect the points before and after each step.
+      </p>
+      <ul>
+        <li><strong>Change a matrix:</strong> select one or more of its bold numbers, then move the slider. A rotation needs no selection.</li>
+        <li><strong>Add a matrix:</strong> use the coloured bars between the matrices. RO rotates, TR translates, SC scales and SH shears.</li>
+        <li><strong>Reorder:</strong> drag a matrix by its title. The order matters: moving and then turning gives a different result than turning and then moving.</li>
+      </ul>
+      <p>
+        Why three rows for a flat picture? A 2×2 matrix always keeps the origin in place.
+        The third column adds a shift, so that moving the picture is a matrix multiplication, too.
+      </p>
+    </div>
+  </details>
+</header>
 <app-svg-graphics-view [matrices]="matrices()" [pictureColors]="pictureColors()"
   [transformationColors]="transformationColors()" [hoveredPicture]="hoveredPicture()"
   [hoveredTransformation]="hoveredTransformation()" [model]="model()" />
@@ -22,11 +45,11 @@
       <mi>x</mi>
     </math>
     <div class="button-container">
-      <button type="button" class="icon" (click)="model.set('smiley')" [style.--accent]="pictureColors().at(-1)">
-        sentiment_satisfied
+      <button type="button" aria-label="Draw a smiley" (click)="model.set('smiley')" [style.--accent]="pictureColors().at(-1)">
+        <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="15.5" cy="9.5" r="1.5"/><circle cx="8.5" cy="9.5" r="1.5"/><path d="M11.99 2C6.47 2 2 6.48 2 12s4.47 10 9.99 10C17.52 22 22 17.52 22 12S17.52 2 11.99 2zM12 20c-4.42 0-8-3.58-8-8s3.58-8 8-8 8 3.58 8 8-3.58 8-8 8zm0-4c-.73 0-1.38-.18-1.96-.52-.12.14-.86.98-1.01 1.15a5.49 5.49 0 0 0 5.95-.01c-.97-1.09-.01-.02-1.01-1.15-.59.35-1.24.53-1.97.53z"/></svg>
       </button>
-      <button type="button" class="icon" (click)="model.set('home')" [style.--accent]="pictureColors().at(-1)">
-        home
+      <button type="button" aria-label="Draw a house" (click)="model.set('home')" [style.--accent]="pictureColors().at(-1)">
+        <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M10 20v-6h4v6h5v-8h3L12 3 2 12h3v8z"/></svg>
       </button>
     </div>
   </div>
