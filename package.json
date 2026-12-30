@@ -38,12 +38,12 @@
     "@types/colormap": "2.3.4",
     "@types/react": "19.3.4",
     "@types/react-dom": "19.3.0",
-    "@vitest/browser-playwright": "4.1.10",
+    "@vitest/browser-playwright": "5.1.2",
     "jsdom": "31.3.0",
     "playwright": "1.63.0",
     "storybook": "11.0.7",
     "typescript": "^6.0.3",
-    "vitest": "4.1.10"
+    "vitest": "5.1.2"
   },
   "allowScripts": {
     "@parcel/watcher@2.5.6": true,
