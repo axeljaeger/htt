@@ -80,3 +80,26 @@ mtd {
   border-radius: 1ex;
   font-weight: bold;
 }
+
+/* Without a mouse there is no hover, so show the controls all the time. */
+@media (hover: none) {
+  .header,
+  input[type="range"] {
+    opacity: 1;
+  }
+
+  .dragHandle {
+    height: auto;
+    padding: 1.2ex 1.5ex;
+  }
+
+  .deleteIcon {
+    width: 2.5em;
+  }
+
+  input[type="range"] {
+    width: 90%;
+    height: 40px;
+    margin-top: 0;
+  }
+}

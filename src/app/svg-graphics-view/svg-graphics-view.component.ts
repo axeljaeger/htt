@@ -1,8 +1,13 @@
 import {
   Component,
   computed,
+  DestroyRef,
+  ElementRef,
+  inject,
   input,
+  signal,
 } from '@angular/core';
+import { createGrid, createViewport } from './viewport';
 
 export type Model = 'home' | 'smiley';
 
@@ -65,6 +70,33 @@ export class SvgGraphicsViewComponent {
   hoveredPicture = input(-1);
   hoveredTransformation = input(-1);
   model = input<Model>('home');
+
+  private readonly size = signal({ width: 800, height: 600 });
+
+  constructor() {
+    const element = inject<ElementRef<HTMLElement>>(ElementRef).nativeElement;
+    const observer = new ResizeObserver(([entry]) => {
+      const { width, height } = entry.contentRect;
+      this.size.set({ width, height });
+    });
+    observer.observe(element);
+    inject(DestroyRef).onDestroy(() => observer.disconnect());
+  }
+
+  // Zooms so that the picture before, between and after all matrices is visible.
+  protected viewport = computed(() => {
+    const points = (this.model() === 'smiley' ? smiley : home).flat();
+    const accumulated = [new DOMMatrix()];
+    for (const matrix of this.matrices().toReversed()) {
+      accumulated.push(matrix.multiply(accumulated.at(-1)));
+    }
+    const corners = accumulated.flatMap((matrix) =>
+      points.map((point) => point.matrixTransform(matrix)),
+    );
+    return createViewport(this.size(), corners);
+  });
+
+  protected grid = computed(() => createGrid(this.size(), this.viewport()));
 
   vm = computed(() =>
     [...this.matrices(), new DOMMatrix()].reduceRight(
