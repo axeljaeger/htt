@@ -1,26 +1,16 @@
 :host {
-    height: 100vh;
-    gap: 0px 0px;
+    height: 100dvh;
     display: flex;
     flex-direction: column;
     background-color: light-dark(#9FB4B6,#3F4D4F);
 }
 
 app-svg-graphics-view {
-    position: absolute;
-    width: 100vw;
-    height: 100vh;
-}
-
-.canvas {
-    flex-grow: 1;
+    flex: 1;
+    min-height: 0;
 }
 
 div.equation-list {
-    position: absolute;
-    left: 1px;
-    right: 1px;
-    bottom: 0px;
     margin: 1ex;
     border-radius: 1ex;
     overflow-x: auto;
@@ -32,6 +22,10 @@ div.equation-list {
     align-items: center;
     padding: 30px;
     gap: 10px;
+
+    & > * {
+        flex-shrink: 0;
+    }
 }
 
 .cdk-drag-preview {
@@ -63,6 +57,17 @@ math {
     }
 
     &:hover div button {
+        opacity: 1;
+    }
+}
+
+/* Without a mouse there is no hover, so show the controls all the time. */
+@media (hover: none) {
+    div.equation-list {
+        padding: 20px 10px;
+    }
+
+    .source div button {
         opacity: 1;
     }
 }

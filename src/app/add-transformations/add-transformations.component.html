@@ -1,15 +1,18 @@
 <ng-content select="[before]" />
+<button type="button" class="toggle" aria-label="Add transformation" [attr.aria-expanded]="open()" (click)="open.set(!open())">
+  {{ open() ? '×' : '+' }}
+</button>
 <div class="button-container">
-  <button type="button" aria-label="Add rotation" (click)="addTransformation.emit('Rotation'); $event.stopPropagation()">
+  <button type="button" aria-label="Add rotation" (click)="add('Rotation'); $event.stopPropagation()">
     RO
   </button>
-  <button type="button" aria-label="Add translation" (click)="addTransformation.emit('Translation'); $event.stopPropagation()">
+  <button type="button" aria-label="Add translation" (click)="add('Translation'); $event.stopPropagation()">
     TR
   </button>
-  <button type="button"  aria-label="Add scaling" (click)="addTransformation.emit('Scaling'); $event.stopPropagation()">
+  <button type="button"  aria-label="Add scaling" (click)="add('Scaling'); $event.stopPropagation()">
     SC
   </button>
-  <button type="button" aria-label="Add shear" (click)="addTransformation.emit('Shearing'); $event.stopPropagation()">
+  <button type="button" aria-label="Add shear" (click)="add('Shearing'); $event.stopPropagation()">
     SH
 </button>
 </div>

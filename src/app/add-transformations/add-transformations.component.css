@@ -16,3 +16,46 @@
   }
 }
 
+.toggle {
+  display: none;
+}
+
+/* Without a mouse there is no hover: a tap on the bar opens the buttons. */
+@media (hover: none) {
+  :host {
+    position: relative;
+    flex: 0 0 40px;
+    align-self: stretch;
+    opacity: 0.7;
+  }
+
+  :host(.open) {
+    opacity: 1;
+    z-index: 20;
+  }
+
+  .toggle {
+    display: block;
+    width: 100%;
+    border: none;
+    background: none;
+    color: inherit;
+    font-size: 20pt;
+    cursor: pointer;
+  }
+
+  .button-container {
+    position: absolute;
+    inset-block: 0;
+    left: 100%;
+    visibility: hidden;
+  }
+
+  :host(.open) .button-container {
+    visibility: visible;
+
+    button {
+      opacity: 1;
+    }
+  }
+}

@@ -1,4 +1,4 @@
-<svg viewBox="-5 -5 10 15">
+<svg>
     <defs>
         <g id="smiley">
             <circle cx="0" cy="0" r="1" class="circle"/>
@@ -11,8 +11,25 @@
         </g>
       </defs>
 
+      <g class="grid" aria-hidden="true">
+        @for (line of grid().vertical; track line.value) {
+          <line [class.axis]="line.value === 0" [attr.x1]="line.position" [attr.x2]="line.position" y1="0" y2="100%"/>
+          @if (line.labelled) {
+            <text class="x-label" [attr.x]="line.position" [attr.y]="viewport().y + 16">{{ line.value }}</text>
+          }
+        }
+        @for (line of grid().horizontal; track line.value) {
+          <line [class.axis]="line.value === 0" x1="0" x2="100%" [attr.y1]="line.position" [attr.y2]="line.position"/>
+          @if (line.labelled) {
+            <text class="y-label" [attr.x]="viewport().x - 6" [attr.y]="line.position + 4">{{ line.value }}</text>
+          }
+        }
+        <text class="axis-name" x="100%" dx="-14" [attr.y]="viewport().y - 8">x</text>
+        <text class="axis-name" [attr.x]="viewport().x + 10" y="16">y</text>
+      </g>
+
       <!-- SVG's y axis points down. Flip it, so that it points up as in maths. -->
-      <g transform="scale(1, -1)">
+      <g [attr.transform]="`translate(${viewport().x}, ${viewport().y}) scale(${viewport().scale}, ${-viewport().scale})`">
         <use [attr.xlink:href]="`#${model()}`" [style.stroke]="vm().pictures[0].color"/>
 
         @for (line of vm().lines; track $index; let groupIndex = $index) {
