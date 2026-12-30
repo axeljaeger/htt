@@ -77,7 +77,7 @@ export class AppComponent {
       Rotation: new DOMMatrix().rotateSelf(0, 0, 90),
       Translation: new DOMMatrix().translate(1, 0, 0),
       Scaling: new DOMMatrix().scale(1, 1, 1),
-      Shearing: new DOMMatrix().scale(2, 2, 2),
+      Shearing: new DOMMatrix([1, 0, 1, 1, 0, 0]),
     }[transformationType];
 
     const entry = {
@@ -106,6 +106,7 @@ export class AppComponent {
 
   protected deleteTransformation(index: number): void {
     this.matrixModel.update((models) => models.toSpliced(index, 1));
+    this.hoverTransformation(-1);
   }
 
   protected hoverPicture(index: number) {

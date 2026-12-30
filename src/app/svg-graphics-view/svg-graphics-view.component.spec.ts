@@ -19,6 +19,9 @@ describe('SvgGraphicsViewComponent', () => {
 
     fixture = TestBed.createComponent(SvgGraphicsViewComponent);
     component = fixture.componentInstance;
+    fixture.componentRef.setInput('matrices', []);
+    fixture.componentRef.setInput('pictureColors', ['#000000ff']);
+    fixture.componentRef.setInput('transformationColors', []);
     fixture.detectChanges();
   });
 

@@ -2,23 +2,27 @@
     <defs>
         <g id="smiley">
             <circle cx="0" cy="0" r="1" class="circle"/>
-            <circle cx="0.4" cy="-0.3" r="0.25" class="circle"/>
-            <circle cx="-0.4" cy="-0.3" r="0.25" class="circle"/>
-            <path d="M 0.3536 0.3536 A 0.5 0.5 0 0 1 -0.3536 0.3536" class="circle"/>
+            <circle cx="0.4" cy="0.3" r="0.25" class="circle"/>
+            <circle cx="-0.4" cy="0.3" r="0.25" class="circle"/>
+            <path d="M 0.3536 -0.3536 A 0.5 0.5 0 0 0 -0.3536 -0.3536" class="circle"/>
         </g>
         <g id="home">
-<path d="M 0 0 H 1 V -1 H 0 Z M 0 0 L 1 -1 M 1 0 L 0 -1 M 0 -1 L 0.5 -1.5 L 1 -1" class="circle"/>        </g>
+            <path d="M 0 0 H 1 V 1 H 0 Z M 0 0 L 1 1 M 1 0 L 0 1 M 0 1 L 0.5 1.5 L 1 1" class="circle"/>
+        </g>
       </defs>
 
-      <use [attr.xlink:href]="`#${model()}`" [style.stroke]="vm().pictures[0].color"/>
+      <!-- SVG's y axis points down. Flip it, so that it points up as in maths. -->
+      <g transform="scale(1, -1)">
+        <use [attr.xlink:href]="`#${model()}`" [style.stroke]="vm().pictures[0].color"/>
 
-      @for (line of vm().lines; track $index; let groupIndex = $index) {
-        <path class="line" 
-        [style.stroke]="line.color"
-        [attr.d]="line.path" /> 
-      }
+        @for (line of vm().lines; track $index; let groupIndex = $index) {
+          <path class="line" 
+          [style.stroke]="line.color"
+          [attr.d]="line.path" /> 
+        }
 
-      @for (picture of vm().pictures; track $index) {
-        <use [attr.xlink:href]="`#${model()}`" [attr.transform]="picture.matrix" [style.stroke]="picture.color"/>
-      }
+        @for (picture of vm().pictures; track $index) {
+          <use [attr.xlink:href]="`#${model()}`" [attr.transform]="picture.matrix" [style.stroke]="picture.color"/>
+        }
+      </g>
 </svg>
